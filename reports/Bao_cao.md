@@ -26,15 +26,15 @@
 
 **1. Nông Hồng Sơn – 23001923**
 - Tìm hiểu bài toán, khảo sát và đánh giá chất lượng tập dữ liệu bảng `lung_cancer.csv` (5.000 mẫu, 29 thuộc tính đầu vào hỗn hợp số – phân loại).
-- Thực hiện toàn bộ bước tiền xử lý dữ liệu (Mục 2.1): kiểm tra và loại bỏ 26 bản ghi vi phạm logic tuổi, chuyển đổi `OneHotEncoder` cho 3 biến lựa chọn đa mức và chuẩn hóa `StandardScaler` / `MinMaxScaler` tạo ma trận đặc trưng 38 chiều.
-- Triển khai phân tích thống kê, giảm chiều dữ liệu bằng 02 phương pháp `PCA` và `TruncatedSVD` (Mục 2.2), trực quan hóa 10 cặp thành phần chính và đối chiếu phương sai giải thích.
-- Thực hiện mô hình phân loại tuyến tính `Logistic Regression`, mô hình phân cụm `K-Means`, và đánh giá bài toán chuyển đổi hồi quy `Ridge Regression` (Mục 2.4c), đồng thời tổng hợp Jupyter Notebook và rà soát toàn bộ báo cáo.
+- Thực hiện toàn bộ bước tiền xử lý dữ liệu: kiểm tra và loại bỏ 26 bản ghi vi phạm logic tuổi, chuyển đổi `OneHotEncoder` cho 3 biến lựa chọn đa mức và chuẩn hóa `StandardScaler` / `MinMaxScaler` tạo ma trận đặc trưng 38 chiều.
+- Triển khai phân tích thống kê, giảm chiều dữ liệu bằng 02 phương pháp `PCA` và `TruncatedSVD`, trực quan hóa 10 cặp thành phần chính và đối chiếu phương sai giải thích.
+- Thực hiện mô hình phân loại tuyến tính `Logistic Regression` và đánh giá bài toán chuyển đổi hồi quy `Ridge Regression`.
+- Tổng hợp toàn bộ code (`Jupyter Notebook`), biên soạn cơ sở lý thuyết, phân tích thực nghiệm và hoàn thiện báo cáo tiểu luận cùng slide thuyết trình.
 
 **2. Bùi Viết Hải – 23001867**
-- Triển khai và phân tích các mô hình phân loại đa tiếp cận gồm mô hình sinh `Gaussian Naïve Bayes`, mô hình phi tuyến `Decision Tree` (khảo sát overfitting và hiệu chỉnh `max_depth=5`, `min_samples_leaf=10`, `ccp_alpha=0.001`) và `SVM (RBF)` trên cả 03 tỷ lệ `4:1`, `7:3`, `6:4` ở không gian gốc (38D) và giảm chiều (13D).
-- Triển khai đối chiếu phân cụm `GMM (EM)` ($k = 2..6$), tính toán các độ đo định lượng (`Silhouette`, `Davies-Bouldin`, `Calinski-Harabasz`, `ARI`, `NMI`, `Purity`) và vẽ biểu đồ phân biệt cụm (màu sắc) – nhãn thực tế (hình dạng).
+- Triển khai và phân tích các mô hình phân loại đa tiếp cận gồm mô hình sinh `Gaussian Naïve Bayes` (mặc định & hiệu chỉnh `var_smoothing=0.1`), mô hình phi tuyến `Decision Tree` (khảo sát overfitting và hiệu chỉnh `max_depth=5`, `min_samples_leaf=10`, `ccp_alpha=0.001`) và `SVM (RBF)` trên cả 03 tỷ lệ `4:1`, `7:3`, `6:4` ở không gian gốc (38D) và giảm chiều (13D).
+- Thực hiện trọn gói phân cụm không giám sát `K-Means`: chạy khảo sát $k = 2..6$, tính toán 06 độ đo định lượng (`Silhouette`, `Davies-Bouldin`, `Calinski-Harabasz`, `ARI`, `NMI`, `Purity`) và vẽ biểu đồ lựa chọn $k$ cùng biểu đồ phân biệt cụm (màu sắc) – nhãn thực tế (hình dạng).
 - Đánh giá tương quan giữa Dự đoán – Thực tế (`Confusion Matrix`, `ROC-AUC`, `MCC`, `Cohen's Kappa`, `Pearson r`, `Brier Score`) và thực thi mô hình hồi quy phi tuyến `SVR (RBF)`, `Random Forest Regressor` trên hàm quyết định của SVM.
-- Biên soạn phần cơ sở lý thuyết, phân tích so sánh thực nghiệm và hoàn thiện báo cáo tiểu luận bản mềm.
 
 ---
 
@@ -48,22 +48,22 @@
 - **Phần 2: Cơ sở lý thuyết các phương pháp**
   - 2.1. Tiền xử lý, mã hóa One-Hot và chuẩn hóa dữ liệu
   - 2.2. Các phương pháp giảm chiều dữ liệu (`PCA` và `TruncatedSVD`)
-  - 2.3. Phân cụm không giám sát (`K-Means`, `GMM-EM`) và các độ đo định lượng
+  - 2.3. Phân cụm không giám sát (`K-Means`) và các độ đo định lượng
   - 2.4. Các phương pháp phân loại có giám sát (Sinh vs Phân biệt; Tuyến tính vs Phi tuyến) và Regularization
   - 2.5. Chuyển đổi bài toán phân loại về hồi quy dựa trên hàm quyết định
-- **Phần 3: Tiền xử lý, Phân tích thống kê và Giảm chiều dữ liệu (Mục 2.1 & 2.2)**
+- **Phần 3: Tiền xử lý, Phân tích thống kê và Giảm chiều dữ liệu**
   - 3.1. Mô tả cấu trúc dữ liệu và thống kê sơ bộ
   - 3.2. Phát hiện, xử lý dữ liệu lỗi logic và chuẩn hóa (`One-Hot` + `StandardScaler`)
   - 3.3. Phân tích tương quan và giảm chiều bằng `PCA` vs `TruncatedSVD` (5 thành phần chính)
   - 3.4. Đánh giá phương sai giải thích và trực quan hóa mối quan hệ với đầu ra
-- **Phần 4: Phân cụm không giám sát dữ liệu (Mục 2.3)**
-  - 4.1. Lựa chọn số cụm tối ưu và đánh giá định lượng (`K-Means` vs `GMM`)
+- **Phần 4: Phân cụm không giám sát dữ liệu (`K-Means`)**
+  - 4.1. Lựa chọn số cụm tối ưu và đánh giá định lượng (`K-Means`)
   - 4.2. Phân tích cấu trúc cụm, mối quan hệ với đầu ra và trực quan hóa Màu sắc – Hình dạng
-- **Phần 5: Phân loại, Đánh giá tương quan và Hồi quy mở rộng (Mục 2.4)**
+- **Phần 5: Phân loại, Đánh giá tương quan và Hồi quy mở rộng**
   - 5.1. So sánh các mô hình phân loại trên tỷ lệ `4:1`, `7:3`, `6:4` (38D gốc vs 13D PCA)
   - 5.2. Phân tích hiện tượng Overfitting và hiệu quả của Regularization
-  - 5.3. Trực quan hóa và đánh giá tương quan giữa Dự đoán – Thực tế (Mục 2.4b)
-  - 5.4. Chuyển bài toán phân loại về hồi quy từ hàm quyết định `SVM (RBF)` (Mục 2.4c)
+  - 5.3. Trực quan hóa và đánh giá tương quan giữa Dự đoán – Thực tế
+  - 5.4. Chuyển bài toán phân loại về hồi quy từ hàm quyết định `SVM (RBF)`
 - **Phần 6: Kết luận và Hướng phát triển**
 - **Tài liệu tham khảo**
 
@@ -78,10 +78,10 @@ Trong Học máy ứng dụng y tế, một quy trình đáng tin cậy không d
 
 ### 1.2. Mục tiêu nghiên cứu và phạm vi thực hiện
 Đề tài sử dụng tập dữ liệu mới `data/raw/lung_cancer.csv` gồm **5.000 mẫu bệnh nhân** và **29 thuộc tính đầu vào** (đáp ứng yêu cầu tối thiểu 15 thuộc tính hỗn hợp số – phân loại và tối thiểu 300 mẫu) cùng biến đầu ra phân loại nhị phân `lung_cancer_risk` (`0`: Nguy cơ thấp, `1`: Nguy cơ cao). Các mục tiêu cụ thể bao gồm:
-1. **Tiền xử lý toàn diện (Mục 2.1):** Khảo sát cấu trúc, kiểm định và loại bỏ bản ghi lỗi logic tuổi, chuyển đổi các biến lựa chọn đa mức sang `One-Hot Encoding`, chuẩn hóa `StandardScaler` / `MinMaxScaler` thành không gian 38 đặc trưng sạch.
-2. **Phân tích và giảm chiều dữ liệu (Mục 2.2):** Áp dụng và đối chiếu **02 phương pháp giảm chiều khác nhau** (`PCA` và `TruncatedSVD`), phân tích tham số thống kê cho 5 thành phần chính, trực quan hóa 10 cặp thành phần 2D, định lượng phương sai giải thích (explained variance) và đánh giá khả năng tách lớp.
-3. **Phân cụm không giám sát (Mục 2.3):** Thực hiện `K-Means` và đối chiếu `GMM (EM)` khi bỏ nhãn đầu ra, chọn $k$ tối ưu, đánh giá định lượng (`Silhouette`, `Davies-Bouldin`, `Calinski-Harabasz`, `ARI`, `NMI`, `Purity`) và trực quan hóa đồng thời cụm (màu sắc) và nhãn thực tế (hình dạng).
-4. **Phân loại đa mô hình & chuyển đổi hồi quy (Mục 2.4):**
+1. **Tiền xử lý toàn diện:** Khảo sát cấu trúc, kiểm định và loại bỏ bản ghi lỗi logic tuổi, chuyển đổi các biến lựa chọn đa mức sang `One-Hot Encoding`, chuẩn hóa `StandardScaler` / `MinMaxScaler` thành không gian 38 đặc trưng sạch.
+2. **Phân tích và giảm chiều dữ liệu:** Áp dụng và đối chiếu **02 phương pháp giảm chiều khác nhau** (`PCA` và `TruncatedSVD`), phân tích tham số thống kê cho 5 thành phần chính, trực quan hóa 10 cặp thành phần 2D, định lượng phương sai giải thích (explained variance) và đánh giá khả năng tách lớp.
+3. **Phân cụm không giám sát:** Thực hiện phân cụm `K-Means` khi bỏ nhãn đầu ra, chọn $k$ tối ưu, đánh giá định lượng (`Silhouette`, `Davies-Bouldin`, `Calinski-Harabasz`, `ARI`, `NMI`, `Purity`) và trực quan hóa đồng thời cụm (màu sắc) và nhãn thực tế (hình dạng).
+4. **Phân loại đa mô hình & chuyển đổi hồi quy:**
    - Thử nghiệm 04 mô hình phân loại từ 03 nhóm (`GaussianNB`, `Decision Tree`, `Logistic Regression`, `SVM-RBF`) trên 03 tỷ lệ `4:1`, `7:3`, `6:4`, đối chứng giữa 38D gốc và 13D PCA, phân tích overfitting và áp dụng điều chuẩn (regularization).
    - Trực quan hóa và đánh giá tương quan Dự đoán – Thực tế (`Confusion Matrix`, `ROC-AUC`, `MCC`, `Cohen's Kappa`, `Pearson r`, `Brier Score`).
    - Chuyển bài toán về dạng hồi quy dựa trên giá trị hàm quyết định `SVC(kernel='rbf').decision_function`, đối chiếu `Ridge Regression`, `SVR (RBF)` và `Random Forest Regressor` trên 38D nguyên bản và 13D giảm $1/3$ chiều.
@@ -91,8 +91,8 @@ Dự án tuân thủ chặt chẽ quy trình chuẩn CRISP-DM gồm 6 bước đ
 1. **Xác định vấn đề:** Chuyển hóa nhu cầu sàng lọc nguy cơ ung thư phổi thành bài toán phân loại nhị phân, phân cụm khám phá và hồi quy điểm nguy cơ liên tục.
 2. **Thu thập & Khảo sát dữ liệu:** Nạp `data/raw/lung_cancer.csv`, kiểm tra kiểu biến, phân bố lớp và thống kê mô tả 29 thuộc tính.
 3. **Tiền xử lý & Biến đổi đặc trưng:** Kiểm tra lỗi logic (`smoking_years >= age`, `education_years > age - 5`), áp dụng `OneHotEncoder(drop='first')` và `StandardScaler` trong từng bước chia tách Train/Validation để loại bỏ rò rỉ dữ liệu.
-4. **Phân tích giảm chiều & Phân cụm:** Chiếu dữ liệu qua `PCA` và `TruncatedSVD` (5 thành phần), phân cụm `K-Means` và `GMM` ($k = 2..6$).
-5. **Mô hình hóa có giám sát & Hiệu chỉnh:** Huấn luyện các mô hình phân loại (Mục 2.4a) và hồi quy trên hàm quyết định (Mục 2.4c) qua các kịch bản chia tỷ lệ và số chiều khác nhau.
+4. **Phân tích giảm chiều & Phân cụm:** Chiếu dữ liệu qua `PCA` và `TruncatedSVD` (5 thành phần), phân cụm `K-Means` ($k = 2..6$).
+5. **Mô hình hóa có giám sát & Hiệu chỉnh:** Huấn luyện các mô hình phân loại và hồi quy trên hàm quyết định qua các kịch bản chia tỷ lệ và số chiều khác nhau.
 6. **Đánh giá & So sánh:** Tổng hợp 13 bảng CSV định lượng (`reports/tables/`) và 12 biểu đồ (`reports/figures/`) để phân tích ưu/nhược điểm và đề xuất hướng cải tiến.
 
 ---
@@ -101,17 +101,16 @@ Dự án tuân thủ chặt chẽ quy trình chuẩn CRISP-DM gồm 6 bước đ
 
 ### 2.1. Tiền xử lý, mã hóa One-Hot và chuẩn hóa dữ liệu
 - **Mã hóa One-Hot (`OneHotEncoder`):** Với thuộc tính lựa chọn rời rạc có $C$ mức (ví dụ `income_level`, `diet_quality`, `healthcare_access` với $C=5$ mức từ `Rat_thap` đến `Rat_cao`), việc giữ nguyên giá trị số `1..5` áp đặt giả định khoảng cách tuyến tính đều nhau giữa các mức. One-Hot Encoding chuyển mỗi biến thành $(C-1)$ biến giả nhị phân $\{0, 1\}$ (với `drop='first'`), giúp loại bỏ giả định khoảng cách tuyến tính đồng thời tránh hiện tượng đa cộng tuyến hoàn hảo (dummy variable trap) trong các mô hình tuyến tính.
-- **Chuẩn hóa Z-score (`StandardScaler`):** Biến đổi từng đặc trưng theo công thức $x' = \frac{x - \mu}{\sigma}$ để đạt trung bình $0$ và độ lệch chuẩn $1$. Bước này bắt buộc đối với `PCA`, `K-Means`, `GMM`, `Logistic Regression`, `Ridge` và `SVM/SVR` vì các thuật toán dựa trên khoảng cách Euclid hoặc tổng bình phương trọng số rất nhạy cảm với sự chênh lệch thang đo giữa các biến (ví dụ `air_pollution_index` $\in [20, 130]$ so với biến nhị phân $\in \{0, 1\}$).
+- **Chuẩn hóa Z-score (`StandardScaler`):** Biến đổi từng đặc trưng theo công thức $x' = \frac{x - \mu}{\sigma}$ để đạt trung bình $0$ và độ lệch chuẩn $1$. Bước này bắt buộc đối với `PCA`, `K-Means`, `Logistic Regression`, `Ridge` và `SVM/SVR` vì các thuật toán dựa trên khoảng cách Euclid hoặc tổng bình phương trọng số rất nhạy cảm với sự chênh lệch thang đo giữa các biến (ví dụ `air_pollution_index` $\in [20, 130]$ so với biến nhị phân $\in \{0, 1\}$).
 - **Chuẩn hóa Min-Max (`MinMaxScaler`):** Biến đổi về đoạn $[0, 1]$ theo $x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}}$, bảo toàn tính không âm của ma trận đặc trưng để phục vụ phân rã `TruncatedSVD` không tâm hóa.
 
 ### 2.2. Các phương pháp giảm chiều dữ liệu (`PCA` và `TruncatedSVD`)
 - **Phân tích thành phần chính (`PCA`):** Là phép biến đổi tuyến tính trực giao đưa ma trận dữ liệu đã tâm hóa $\mathbf{X} \in \mathbb{R}^{n \times d}$ sang hệ tọa độ mới $\mathbf{Z} = \mathbf{X}\mathbf{W}$ sao cho phương sai trên từng trục trực giao giảm dần. Các vector cơ sở $\mathbf{w}_j$ là vector riêng của ma trận hiệp phương sai $\mathbf{\Sigma} = \frac{1}{n-1}\mathbf{X}^\top \mathbf{X}$ ứng với trị riêng $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d$. Tỷ lệ phương sai giải thích của thành phần thứ $j$ là $\text{EVR}_j = \frac{\lambda_j}{\sum_{m=1}^d \lambda_m}$.
 - **Phân rã giá trị kỳ dị cắt cụt (`TruncatedSVD`):** Khác với PCA (luôn trừ giá trị trung bình từng cột trước khi phân rã), `TruncatedSVD` phân tích trực tiếp ma trận $\mathbf{X}$ (ở đây là ma trận không âm sau `MinMaxScaler`) thành $\mathbf{X} \approx \mathbf{U}_k \mathbf{\Sigma}_k \mathbf{V}_k^\top$. Khi dữ liệu không tâm hóa và toàn giá trị không âm, thành phần kỳ dị thứ nhất (`SVD1`) thường phản ánh hướng trung bình tổng thể (mean-offset direction), còn các thành phần tiếp theo (`SVD2..SVDk`) mới nắm bắt biến thiên phân biệt giữa các nhóm dữ liệu.
 
-### 2.3. Phân cụm không giám sát (`K-Means`, `GMM-EM`) và các độ đo định lượng
+### 2.3. Phân cụm không giám sát (`K-Means`) và các độ đo định lượng
 - **K-Means (`k-means++`):** Phân hoạch $n$ mẫu vào $k$ cụm rời nhau $\{C_1, \dots, C_k\}$ nhằm tối thiểu hóa tổng bình phương khoảng cách nội cụm (Inertia / WCSS):
   $$\min_{\{C_j\}_{j=1}^k} \sum_{j=1}^k \sum_{\mathbf{x}_i \in C_j} \|\mathbf{x}_i - \boldsymbol{\mu}_j\|_2^2$$
-- **Gaussian Mixture Model (`GMM` – Thuật toán EM):** Mô hình hóa mật độ dữ liệu như tổ hợp lồi của $k$ phân phối chuẩn đa biến $p(\mathbf{x}) = \sum_{j=1}^k \pi_j \mathcal{N}(\mathbf{x} \mid \boldsymbol{\mu}_j, \mathbf{\Sigma}_j)$ và ước lượng tham số qua 2 bước lặp Expectation (tính xác suất hậu nghiệm thuộc cụm) và Maximization (cập nhật $\pi_j, \boldsymbol{\mu}_j, \mathbf{\Sigma}_j$). Khác với K-Means gán cứng (hard clustering) theo biên cầu, GMM thực hiện gán mềm (soft clustering) linh hoạt theo hình dạng phương sai từng chiều.
 - **Độ đo định lượng:**
   - *Nội tại (không dùng nhãn):* **Silhouette Score** $\in [-1, 1]$ (càng gần $1$ cụm càng tách biệt), **Davies-Bouldin Index** (càng nhỏ càng tốt), **Calinski-Harabasz Index** (càng lớn càng tốt).
   - *Đối chiếu với đầu ra thực tế:* **Adjusted Rand Index (ARI)** $\in [-1, 1]$ hiệu chỉnh theo ngẫu nhiên, **Normalized Mutual Information (NMI)** $\in [0, 1]$, **V-Measure** và **Purity** (tỷ lệ mẫu thuộc nhãn đa số trong mỗi cụm).
@@ -123,7 +122,7 @@ Bốn mô hình được lựa chọn bao phủ đầy đủ 03 nhóm phương p
 3. **Logistic Regression (Nhóm 2 — Phân biệt, Tuyến tính):** Mô hình hóa log-odds tuyến tính $P(y=1 \mid \mathbf{x}) = \sigma(\mathbf{w}^\top \mathbf{x} + b) = \frac{1}{1 + e^{-(\mathbf{w}^\top \mathbf{x} + b)}}$ kết hợp phạt điều chuẩn $L_2$: $\mathcal{L}(\mathbf{w}) + \frac{1}{2C}\|\mathbf{w}\|_2^2$ (tham số $C$ càng nhỏ thì điều chuẩn càng mạnh).
 4. **Support Vector Machine với Kernel RBF (Nhóm 3 — Phân biệt, Phi tuyến):** Tìm siêu phẳng có lề cực đại trong không gian đặc trưng ẩn cảm sinh bởi nhân xuyên tâm $K(\mathbf{x}_i, \mathbf{x}_j) = \exp(-\gamma \|\mathbf{x}_i - \mathbf{x}_j\|_2^2)$, điều tiết đánh đổi sai số – độ trơn biên thông qua tham số phạt $C$.
 
-Để đánh giá **tương quan Dự đoán – Thực tế** (Mục 2.4b), ngoài `Accuracy`, `F1-Score`, `ROC-AUC`, báo cáo sử dụng **Matthews Correlation Coefficient (MCC)** $\in [-1, 1]$ (đáng tin cậy khi dữ liệu lệch lớp), **Cohen's Kappa ($\kappa$)**, **Pearson $r$** (tương quan giữa xác suất dự đoán $\hat{p}$ và nhãn $y$), và **Brier Score** $= \frac{1}{n}\sum (\hat{p}_i - y_i)^2$ (đo độ chuẩn xác xác suất).
+Để đánh giá **tương quan Dự đoán – Thực tế**, ngoài `Accuracy`, `F1-Score`, `ROC-AUC`, báo cáo sử dụng **Matthews Correlation Coefficient (MCC)** $\in [-1, 1]$ (đáng tin cậy khi dữ liệu lệch lớp), **Cohen's Kappa ($\kappa$)**, **Pearson $r$** (tương quan giữa xác suất dự đoán $\hat{p}$ và nhãn $y$), và **Brier Score** $= \frac{1}{n}\sum (\hat{p}_i - y_i)^2$ (đo độ chuẩn xác xác suất).
 
 ### 2.5. Chuyển đổi bài toán phân loại về hồi quy dựa trên hàm quyết định
 Với mô hình phân loại `SVC(kernel='rbf')`, hàm quyết định có dạng:
@@ -132,7 +131,7 @@ Giá trị thực $y_{\text{score}}(\mathbf{x}) = f(\mathbf{x}) \in \mathbb{R}$ 
 
 ---
 
-## Phần 3: Tiền xử lý, Phân tích thống kê và Giảm chiều dữ liệu (Mục 2.1 & 2.2)
+## Phần 3: Tiền xử lý, Phân tích thống kê và Giảm chiều dữ liệu
 
 ### 3.1. Mô tả cấu trúc dữ liệu và thống kê sơ bộ
 Tập dữ liệu gốc `data/raw/lung_cancer.csv` gồm **5.000 bản ghi** và **30 cột** (29 thuộc tính đầu vào và 1 biến mục tiêu nhị phân `lung_cancer_risk`), hoàn toàn không có giá trị bị thiếu (`NaN = 0`) và không có bản ghi trùng lặp (`Duplicates = 0`). Phân bố nhãn ban đầu gồm **3.756 mẫu lớp `0` (Nguy cơ thấp, 75,12%)** và **1.244 mẫu lớp `1` (Nguy cơ cao, 24,88%)** — phản ánh tỷ lệ mất cân bằng tự nhiên ~3:1 trong dữ liệu sàng lọc cộng đồng.
@@ -176,7 +175,7 @@ Tiếp theo, dữ liệu được chuyển đổi và chuẩn hóa thông qua `C
 1. Ánh xạ 3 biến lựa chọn đa mức (`income_level`, `diet_quality`, `healthcare_access`) sang nhãn phân loại (`Rat_thap`, `Thap`, `Trung_binh`, `Cao`, `Rat_cao`) và áp dụng **`OneHotEncoder(drop='first')`**, tạo ra **12 biến giả nhị phân** (ví dụ `income_level_Thap`, `income_level_Trung_binh`, `income_level_Cao`, `income_level_Rat_cao`).
 2. Áp dụng **`StandardScaler`** cho 12 biến số và 14 biến nhị phân (đưa về $\mu = 0,0000$, $\sigma = 1,0001$), đồng thời chuẩn bị phiên bản `MinMaxScaler [0, 1]` phục vụ `TruncatedSVD`.
 
-**Mô tả dữ liệu sau chuẩn hóa:** Ma trận đầu vào sau tiền xử lý có kích thước **4.974 mẫu × 38 đặc trưng** (12 biến số Z-score + 14 biến nhị phân Z-score + 12 biến One-Hot `{0, 1}`), hoàn toàn sạch lỗi logic và đồng nhất thang đo. Toàn bộ quá trình biến đổi trong mục phân loại/hồi quy (2.4) đều được `fit` riêng trên tập Train để đảm bảo không rò rỉ dữ liệu.
+**Mô tả dữ liệu sau chuẩn hóa:** Ma trận đầu vào sau tiền xử lý có kích thước **4.974 mẫu × 38 đặc trưng** (12 biến số Z-score + 14 biến nhị phân Z-score + 12 biến One-Hot `{0, 1}`), hoàn toàn sạch lỗi logic và đồng nhất thang đo. Toàn bộ quá trình biến đổi trong bài toán phân loại/hồi quy đều được `fit` riêng trên tập Train để đảm bảo không rò rỉ dữ liệu.
 
 ![Kiểm chứng tiền xử lý và chuẩn hóa dữ liệu](figures/fig01_preprocessing_audit.png)
 
@@ -232,29 +231,26 @@ Hình 4a và 4b hiển thị đồng thời toàn bộ $\binom{5}{2} = 10$ cặp
 
 ---
 
-## Phần 4: Phân cụm không giám sát dữ liệu (Mục 2.3)
+## Phần 4: Phân cụm không giám sát dữ liệu (`K-Means`)
 
-### 4.1. Lựa chọn số cụm tối ưu và đánh giá định lượng
-Sau khi loại bỏ hoàn toàn nhãn `lung_cancer_risk`, hai thuật toán **K-Means** (`k-means++`, `n_init=20`) và **GMM (EM)** (`covariance_type='diag'`, `n_init=5`) được khảo sát với $k \in \{2, 3, 4, 5, 6\}$ trên không gian 38 đặc trưng đã chuẩn hóa:
+### 4.1. Lựa chọn số cụm tối ưu và đánh giá định lượng (`K-Means`)
+Sau khi loại bỏ hoàn toàn nhãn `lung_cancer_risk`, thuật toán **K-Means** (`k-means++`, `n_init=20`) được khảo sát với $k \in \{2, 3, 4, 5, 6\}$ trên không gian 38 đặc trưng đã chuẩn hóa:
 
-| Thuật toán | $k$ | Inertia / BIC | Silhouette ($\uparrow$) | Davies-Bouldin ($\downarrow$) | Calinski-Harabasz ($\uparrow$) | ARI ($\uparrow$) | NMI ($\uparrow$) | Purity ($\uparrow$) |
+| Thuật toán | $k$ | Inertia | Silhouette ($\uparrow$) | Davies-Bouldin ($\downarrow$) | Calinski-Harabasz ($\uparrow$) | ARI ($\uparrow$) | NMI ($\uparrow$) | Purity ($\uparrow$) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **K-Means** | **2** | 107.891,1 | **0,2461** | **1,7403** | **1.394,82** | **0,7840** | **0,6646** | **0,9457** |
 | K-Means | 3 | 101.235,7 | 0,1321 | 2,5447 | 906,51 | 0,4710 | 0,4970 | 0,9176 |
 | K-Means | 4 | 97.954,6 | 0,1312 | 2,4560 | 679,95 | 0,3829 | 0,4263 | 0,9180 |
 | K-Means | 5 | 95.237,5 | 0,0761 | 2,7416 | 559,85 | 0,2449 | 0,3813 | 0,9063 |
 | K-Means | 6 | 93.088,0 | 0,0722 | 2,7724 | 481,07 | 0,1917 | 0,3530 | 0,8884 |
-| **GMM (EM)** | **2** | 152.508,7 | **0,2230** | **1,8570** | **1.345,57** | **0,6327** | **0,5653** | **0,9007** |
-| GMM (EM) | 3 | -1.389,5 | 0,1375 | 3,2959 | 588,60 | 0,3534 | 0,3654 | 0,7947 |
-| GMM (EM) | 4 | -52.717,9 | 0,0787 | 3,4889 | 457,64 | 0,2796 | 0,3214 | 0,8040 |
 
-![Lựa chọn số cụm tối ưu k=2..6 cho K-Means và GMM](figures/fig06_clustering_selection.png)
+![Lựa chọn số cụm tối ưu k=2..6 cho K-Means](figures/fig06_clustering_selection.png)
 
-*Hình 6: Khảo sát Inertia (trái), Silhouette Score (giữa) và độ đồng thuận ARI/NMI với nhãn thực tế (phải) theo $k = 2..6$.*
+*Hình 6: Khảo sát Inertia (trái), Silhouette Score (giữa) và độ đồng thuận ARI, NMI, Purity với nhãn thực tế (phải) của K-Means theo $k = 2..6$.*
 
-**Nhận xét lựa chọn $k$ và so sánh định lượng:**
-- Tại **$k = 2$**, cả K-Means và GMM đều đạt đỉnh tuyệt đối trên tất cả chỉ số cấu trúc nội tại: `K-Means` đạt **Silhouette = 0,2461**, **Davies-Bouldin = 1,7403** (thấp nhất) và **Calinski-Harabasz = 1.394,82** (cao nhất). Khi tăng $k \ge 3$, `Silhouette` sụt giảm gần một nửa (xuống `0,1321` ở $k=3$). Điều này chứng minh cấu trúc hình học tự nhiên của dữ liệu gồm **2 cụm chính tách biệt rõ ràng**.
-- Dù không hề nhìn thấy nhãn đầu ra, **K-Means ($k=2$)** phục hồi lại nhãn `lung_cancer_risk` với độ đồng thuận rất cao: **`ARI = 0,7840`**, **`NMI = 0,6646`**, và độ tinh khiết cụm **`Purity = 94,57%`** — vượt trội hơn `GMM (EM)` (`ARI = 0,6327`, `NMI = 0,5653`, `Purity = 90,07%`) do hiệp phương sai đường chéo của GMM gán quá rộng vùng chuyển tiếp vào cụm nguy cơ cao (482 mẫu nhãn `0` rơi vào Cụm 1 so với chỉ 218 mẫu ở K-Means).
+**Nhận xét lựa chọn $k$ và đánh giá định lượng:**
+- Tại **$k = 2$**, K-Means đạt đỉnh tuyệt đối trên tất cả chỉ số cấu trúc nội tại: **Silhouette = 0,2461**, **Davies-Bouldin = 1,7403** (thấp nhất) và **Calinski-Harabasz = 1.394,82** (cao nhất). Khi tăng $k \ge 3$, `Silhouette` sụt giảm gần một nửa (xuống `0,1321` ở $k=3$). Điều này chứng minh cấu trúc hình học tự nhiên của dữ liệu gồm **2 cụm chính tách biệt rõ ràng**.
+- Dù không hề nhìn thấy nhãn đầu ra, **K-Means ($k=2$)** phục hồi lại nhãn `lung_cancer_risk` với độ đồng thuận rất cao: **`ARI = 0,7840`**, **`NMI = 0,6646`**, và độ tinh khiết cụm **`Purity = 94,57%`** (3.526/3.578 ca nhãn `0` ở Cụm 0 và 1.178/1.396 ca nhãn `1` ở Cụm 1).
 
 ### 4.2. Phân tích quan hệ đầu vào – đầu ra trong các cụm và trực quan hóa
 Đối chiếu bảng chéo và hồ sơ trung bình đặc trưng đầu vào giữa 2 cụm của `K-Means (k=2)`:
@@ -279,7 +275,7 @@ Sau khi loại bỏ hoàn toàn nhãn `lung_cancer_risk`, hai thuật toán **K-
 
 ---
 
-## Phần 5: Phân loại, Đánh giá tương quan và Hồi quy mở rộng (Mục 2.4)
+## Phần 5: Phân loại, Đánh giá tương quan và Hồi quy mở rộng
 
 ### 5.1. So sánh các mô hình phân loại trên tỷ lệ `4:1`, `7:3`, `6:4` (38D gốc vs 13D PCA)
 Để đánh giá toàn diện theo đúng yêu cầu, nhóm triển khai **04 thuật toán** thuộc **03 nhóm** trên **03 tỷ lệ chia Train:Validation** (`4:1` $\rightarrow$ 3.979:995; `7:3` $\rightarrow$ 3.481:1.493; `6:4` $\rightarrow$ 2.984:1.990) ở cả không gian **gốc 38 chiều** và **giảm chiều PCA 13 chiều** (giữ ~72,4% phương sai).
@@ -327,7 +323,7 @@ Quan sát cột `Gap (Train − Val Accuracy)` trên Hình 8 và bảng số li�
 
 *Hình 8: So sánh `Validation Accuracy` giữa không gian gốc 38D và PCA 13D ở tỷ lệ 4:1 (trái) và chẩn đoán Overfit qua độ chênh `Train - Val` trên dữ liệu gốc qua 3 tỷ lệ (phải).*
 
-### 5.3. Trực quan hóa và đánh giá tương quan giữa Dự đoán – Thực tế (Mục 2.4b)
+### 5.3. Trực quan hóa và đánh giá tương quan giữa Dự đoán – Thực tế
 Trên tập Validation tỷ lệ `4:1` ($N = 995$, gồm 749 mẫu `0` và 246 mẫu `1`), kết quả định lượng mối tương quan giữa dự đoán và thực tế được tổng hợp như sau:
 
 | Mô hình | Accuracy | F1-Score | ROC-AUC | Pearson $r$ ($\hat{p}$ vs $y$) | MCC | Cohen's $\kappa$ | Brier Score ($\downarrow$) |
@@ -351,7 +347,7 @@ Trên tập Validation tỷ lệ `4:1` ($N = 995$, gồm 749 mẫu `0` và 246 m
 3. **`Decision Tree (d=5)` phù hợp làm công cụ giải thích luật lâm sàng:** Dù `MCC = 0,8550` thấp hơn hai mô hình trên (25 FN, 29 FP) do ranh giới phân chia dạng bậc thang vuông góc kém mượt trên các biến liên tục (`pack_years`, `fev1_x10`, `crp_level`), cây quyết định lại dễ diễn giải thành quy tắc `IF-THEN` cho bác sĩ.
 4. **`GaussianNB` KHÔNG phù hợp dùng trực tiếp trên 38D thô:** Dù đạt `ROC-AUC = 0,9829` và chỉ sót **2 ca FN** (`Recall = 99,19%`), nó lại tạo ra tới **111 ca dương tính giả (FP)** (`Brier Score = 0,1099`, `MCC = 0,7598`) vì các biến tương quan cao làm xác suất hậu nghiệm bị đẩy cực đoan về `1,0` cho các ca trung bình (cần qua bước trực giao hóa PCA mới nên sử dụng).
 
-### 5.4. Chuyển bài toán phân loại về hồi quy từ hàm quyết định `SVM (RBF)` (Mục 2.4c)
+### 5.4. Chuyển bài toán phân loại về hồi quy từ hàm quyết định `SVM (RBF)`
 Sử dụng hàm quyết định $y_{\text{score}}(\mathbf{x}) = \text{decision\_function}(\mathbf{x})$ của mô hình Nhóm 3 **`SVC(kernel='rbf', C=1.0)`** (huấn luyện riêng trên tập Train từng tỷ lệ để tránh rò rỉ) làm biến đầu ra liên tục, nhóm thực nghiệm **03 mô hình hồi quy** (`Ridge`, `SVR RBF`, `Random Forest Regressor`) trên dữ liệu nguyên bản (38 chiều) và dữ liệu giảm về còn **$1/3$ số chiều** (`PCA` 13 chiều). Bảng 8 tổng hợp kết quả thực nghiệm của 03 mô hình hồi quy trên hai không gian đặc trưng qua 03 tỷ lệ chia dữ liệu:
 
 | Tỷ lệ | Không gian đầu vào | Mô hình hồi quy | RMSE ($\downarrow$) | MAE ($\downarrow$) | $R^2$ ($\uparrow$) | Pearson $r$ ($\uparrow$) |
@@ -371,7 +367,7 @@ Sử dụng hàm quyết định $y_{\text{score}}(\mathbf{x}) = \text{decision\
 
 *Hình 11: Tương quan giữa giá trị hồi quy dự đoán và `SVC.decision_function` thực tế ở tỷ lệ 4:1 trên 38D nguyên bản (hàng trên) và 13D giảm $1/3$ chiều (hàng dưới).*
 
-**Phân tích và giải thích kết quả thực nghiệm (2.4c):**
+**Phân tích và giải thích kết quả thực nghiệm:**
 1. **Tại sao `SVR (RBF)` đạt gần như hoàn hảo trên 38D (`R² = 0,9989 – 0,9992`, `RMSE ≈ 0,058 – 0,063`)?**  
    Bởi vì hàm mục tiêu $y_{\text{score}}(\mathbf{x})$ được sinh từ siêu phẳng trong không gian tái tạo hạt nhân Hilbert (RKHS) của chính kernel RBF $\exp(-\gamma \|\mathbf{x}-\mathbf{x}_i\|^2)$. Khi `SVR (RBF)` vận hành trên cùng không gian 38 chiều, hàm giả thuyết của SVR khớp gần như chính xác tuyệt đối dạng hàm mượt phi tuyến của `SVC`, chỉ chênh lệch nhỏ do tham số dung sai $\varepsilon = 0,1$ và hàm mất mát $\varepsilon$-insensitive thay cho hinge loss.
 2. **Tại sao `Ridge Regression` chỉ đạt `R² ≈ 0,912 – 0,917` trên 38D và giảm xuống `0,865 – 0,890` trên 13D?**  
@@ -385,10 +381,10 @@ Sử dụng hàm quyết định $y_{\text{score}}(\mathbf{x}) = \text{decision\
 
 ### 6.1. Kết luận tổng kết
 Dự án đã xây dựng và thực thi hoàn chỉnh quy trình Học máy chuẩn mực trên tập dữ liệu mới `lung_cancer.csv` (5.000 mẫu, 29 thuộc tính hỗn hợp số – phân loại):
-1. **Tiền xử lý & Kiểm soát chất lượng dữ liệu (2.1):** Phát hiện và loại bỏ **26 bản ghi phi logic tuổi** (`smoking_years >= age` hoặc `education_years > age - 5`), chuyển đổi `OneHotEncoder(drop='first')` cho 3 biến lựa chọn 5 mức và chuẩn hóa `StandardScaler` thu được **4.974 mẫu × 38 đặc trưng** sạch.
-2. **Phân tích thống kê & Giảm chiều (2.2):** So sánh `PCA` (`43,49%` phương sai ở 5 thành phần, `PC1 = 28,20%` tương quan $r=+0,856$ với đầu ra) và `TruncatedSVD` (`38,80%` phương sai, `SVD2` nắm trục rủi ro $r=+0,841$), trực quan hóa đủ 10 cặp không gian 2D cho 5 thành phần chính.
-3. **Phân cụm không giám sát (2.3):** `K-Means` ($k=2$) đạt `Silhouette = 0,2461`, `ARI = 0,7840`, `NMI = 0,6646` và `Purity = 94,57%`, vượt trội `GMM (EM)` và tái hiện rõ hai nhóm hồ sơ lâm sàng tách biệt qua biểu đồ phân biệt đồng thời màu sắc (cụm) & hình dạng (nhãn).
-4. **Phân loại, Tương quan & Hồi quy mở rộng (2.4):**
+1. **Tiền xử lý & Kiểm soát chất lượng dữ liệu:** Phát hiện và loại bỏ **26 bản ghi phi logic tuổi** (`smoking_years >= age` hoặc `education_years > age - 5`), chuyển đổi `OneHotEncoder(drop='first')` cho 3 biến lựa chọn 5 mức và chuẩn hóa `StandardScaler` thu được **4.974 mẫu × 38 đặc trưng** sạch.
+2. **Phân tích thống kê & Giảm chiều:** So sánh `PCA` (`43,49%` phương sai ở 5 thành phần, `PC1 = 28,20%` tương quan $r=+0,856$ với đầu ra) và `TruncatedSVD` (`38,80%` phương sai, `SVD2` nắm trục rủi ro $r=+0,841$), trực quan hóa đủ 10 cặp không gian 2D cho 5 thành phần chính.
+3. **Phân cụm không giám sát:** `K-Means` ($k=2$) đạt `Silhouette = 0,2461`, `ARI = 0,7840`, `NMI = 0,6646` và `Purity = 94,57%`, tái hiện rõ hai nhóm hồ sơ lâm sàng tách biệt qua biểu đồ phân biệt đồng thời màu sắc (cụm) & hình dạng (nhãn).
+4. **Phân loại, Tương quan & Hồi quy mở rộng:**
    - `Logistic Regression` đạt hiệu năng cao và cân bằng nhất trên 38D gốc (`Val Acc = 0,9869 – 0,9894`, `ROC-AUC = 0,9996`, `MCC = 0,9652`, `Brier = 0,0074`).
    - Phơi bày overfitting của `Decision Tree` chưa điều chuẩn (`Gap = +0,0643`) và khắc phục thành công bằng cắt tỉa (`max_depth=5`, `min_samples_leaf=10`, `ccp_alpha=0.001` $\rightarrow$ `Gap = +0,0181`, `Val Acc = 0,9457`).
    - Khám phá hiện tượng trực giao hóa của PCA giúp `GaussianNB` cải thiện vượt bậc (`0,8864` $\rightarrow$ `0,9427`).
