@@ -1,0 +1,7 @@
+,Quy tắc kiểm tra,Số bản ghi phát hiện,Hướng xử lý
+0,Giá trị khuyết thiếu (NaN),0,Không cần điền khuyết
+1,Bản ghi trùng lặp hoàn toàn,0,Không cần xóa trùng
+2,smoking_years >= age (phi logic tuổi),23,Loại bỏ khỏi tập dữ liệu sạch
+3,education_years > age - 5 (phi logic đi học),3,Loại bỏ khỏi tập dữ liệu sạch
+4,"Giá trị âm hoặc SpO2 ngoài [70, 100]",0,Không vi phạm
+5,smoker == 1 nhưng năm/điếu = 0 (ghi nhận mới hút),149,Giữ lại (biểu thị mức hút <1 đơn vị/làm tròn 0)

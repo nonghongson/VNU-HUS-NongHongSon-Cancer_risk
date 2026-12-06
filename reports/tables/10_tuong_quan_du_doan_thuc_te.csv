@@ -1,0 +1,5 @@
+,Mô hình,Accuracy,F1_Score,ROC_AUC,Pearson_r (p_hat vs y),MCC,Cohens_Kappa,Brier_Score
+0,GaussianNB,0.8864,0.812,0.9829,0.7664,0.7598,0.7344,0.1099
+1,DecisionTree (d=5),0.9457,0.8911,0.9719,0.8789,0.855,0.855,0.0427
+2,LogisticRegression,0.9869,0.9738,0.9996,0.9801,0.9652,0.9651,0.0074
+3,SVM (RBF),0.9769,0.9535,0.998,0.9578,0.9382,0.9382,0.0154

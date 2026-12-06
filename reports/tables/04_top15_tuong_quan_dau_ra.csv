@@ -1,0 +1,16 @@
+,Tương quan Pearson (r),|r|
+pack_years,0.8301,0.8301
+fev1_x10,-0.7862,0.7862
+crp_level,0.7791,0.7791
+oxygen_saturation,-0.765,0.765
+cigarettes_per_day,0.7499,0.7499
+xray_abnormal,0.7466,0.7466
+smoking_years,0.7259,0.7259
+shortness_of_breath,0.656,0.656
+smoker,0.6304,0.6304
+chronic_cough,0.6274,0.6274
+copd,0.6153,0.6153
+age,0.0909,0.0909
+family_history_cancer,0.0631,0.0631
+air_pollution_index,0.0504,0.0504
+radon_exposure,0.0463,0.0463

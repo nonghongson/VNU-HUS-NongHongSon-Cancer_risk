@@ -1,0 +1,11 @@
+,Cụm 0 (Nguy cơ thấp),Cụm 1 (Nguy cơ cao),Chênh lệch (Cụm 1 - Cụm 0)
+age,54.481,55.217,0.736
+pack_years,0.995,19.498,18.503
+smoking_years,3.244,22.683,19.439
+cigarettes_per_day,2.198,18.122,15.924
+crp_level,1.96,11.233,9.272
+fev1_x10,34.068,24.944,-9.124
+oxygen_saturation,97.756,91.881,-5.875
+xray_abnormal,0.018,0.663,0.644
+copd,0.017,0.519,0.501
+lung_cancer_risk,0.015,0.844,0.829
